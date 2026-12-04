@@ -1,0 +1,67 @@
+{
+  "imageSize": [
+    1254,
+    1254
+  ],
+  "planeCorners": [
+    [
+      0,
+      0
+    ],
+    [
+      1254,
+      0
+    ],
+    [
+      1254,
+      1254
+    ],
+    [
+      0,
+      1254
+    ]
+  ],
+  "featureRegions": {
+    "topLeft": [
+      60,
+      65,
+      390,
+      385
+    ],
+    "topRight": [
+      870,
+      70,
+      1190,
+      385
+    ],
+    "bottomLeft": [
+      65,
+      850,
+      380,
+      1175
+    ],
+    "bottomRight": [
+      840,
+      830,
+      1200,
+      1185
+    ]
+  },
+  "centralBlankRegion": [
+    230,
+    400,
+    1030,
+    830
+  ],
+  "arOrigin": [
+    627,
+    627
+  ],
+  "compiledSize": [
+    768,
+    768
+  ],
+  "coordinateConvention": "pixels, origin top-left, regions [left,top,right,bottom]",
+  "source": "生成画像2.webp",
+  "pngConversion": "RGB decoded pixels identical, no resize/recolor/crop"
+}
