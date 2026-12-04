@@ -1,6 +1,6 @@
 # マーカー装飾の検証版
 
-動く版は `exhibition-marker-motion-test.html?v=motion1`。同じページで装飾を止める場合は `&motion=off` を追加するか「装飾を止める」を押す。既存成功版は `exhibition-marker-test.html?v=corners1`。
+この文書は初版の検証記録。初版の動く版は `exhibition-marker-motion-soft-test.html?v=motion1`。同じページで装飾を止める場合は `&motion=off` を追加するか「装飾を止める」を押す。既存成功版は `exhibition-marker-test.html?v=corners1`。
 PCへマーカーを表示し、スマホで同じページの「ARカメラを開く」から全体を映して比較する。iPhone Safari・Android Chrome実機での今回の装飾版の確認待ち。
 
 ## 変更内容
