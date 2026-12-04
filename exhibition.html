@@ -1,5 +1,15 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>北九州モノレール GIF展示</title>
-<style>body{margin:0;background:#dbeef8;color:#173340;font-family:system-ui}main{max-width:900px;margin:24px auto;padding:18px}h1{font-size:24px}.exhibit{position:relative;width:100%;aspect-ratio:1;background:white}.target{display:block;width:100%;height:100%}.film{position:absolute;left:20%;top:20%;width:60%;height:60%}a{color:#064f7b}</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dbeef8;color:#173340;font-family:system-ui}
+main{max-width:900px;margin:0 auto;padding:12px 16px;min-height:100svh;display:flex;flex-direction:column;gap:8px}
+h1{font-size:20px;margin:0}
+p{font-size:14px;line-height:1.4;margin:0}
+.exhibit{position:relative;width:min(100%,calc(100vh - 180px));width:min(100%,calc(100svh - 180px));aspect-ratio:1;flex:none;align-self:center;background:white}
+.target{display:block;width:100%;height:100%}
+.film{position:absolute;left:20%;top:20%;width:60%;height:60%}
+a{color:#064f7b}
+</style>
 <main><h1>北九州モノレール</h1><p>スマホで下の「ARカメラ」を開き、アニメーションの四隅のイラストがすべて入るよう映してください。</p>
 <div class="exhibit"><img class="target" src="assets/emblem-frame.png" alt="四隅の認識用イラスト"><img class="film" src="assets/exhibition.gif" alt="モノレールのアニメーション"></div>
 <p><a href="./?v=corners1">ARカメラを開く</a></p><p>このページのURLをスマホにも送ってください。四隅を含めた表示全体をスマホに映してください。</p></main></html>
