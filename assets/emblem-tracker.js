@@ -12,6 +12,10 @@ export function projectTargetCorners(world,projection,dimensions,width,height){
 export class EmblemTracker{
   constructor(){this.controller=null;this.cancelled=false;this.dimensions=null;}
   async start(video,onCorners){
+    // MindAR's InputLoader draws using width/height, not videoWidth/videoHeight.
+    if(!video.videoWidth||!video.videoHeight)throw new Error('カメラ映像のサイズを取得できませんでした');
+    video.width=video.videoWidth;
+    video.height=video.videoHeight;
     const {C:Controller}=await import('./mindar/controller-mGt1s8dJ.js');
     if(this.cancelled)return;
     const controller=new Controller({
@@ -25,7 +29,7 @@ export class EmblemTracker{
       }
     });
     this.controller=controller;
-    const response=await fetch(new URL('./emblem.mind',import.meta.url));
+    const response=await fetch(new URL('./emblem.mind?v=recognition2',import.meta.url));
     if(!response.ok)throw new Error('認識データを読み込めませんでした');
     const buffer=await response.arrayBuffer();
     if(this.cancelled)return;

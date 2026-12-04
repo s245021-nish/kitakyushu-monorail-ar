@@ -12,10 +12,15 @@ export function projectTargetCorners(world,projection,dimensions,width,height){
 export class EmblemTracker{
   constructor(){this.controller=null;this.cancelled=false;this.dimensions=null;}
   async start(video,onCorners){
+    // MindAR's InputLoader draws using width/height, not videoWidth/videoHeight.
+    if(!video.videoWidth||!video.videoHeight)throw new Error('カメラ映像のサイズを取得できませんでした');
+    const inputScale=Math.min(1,640/Math.max(video.videoWidth,video.videoHeight));
+    video.width=Math.round(video.videoWidth*inputScale);
+    video.height=Math.round(video.videoHeight*inputScale);
     const {C:Controller}=await import('./mindar/controller-mGt1s8dJ.js');
     if(this.cancelled)return;
     const controller=new Controller({
-      inputWidth:video.videoWidth,inputHeight:video.videoHeight,
+      inputWidth:video.width,inputHeight:video.height,
       maxTrack:1,warmupTolerance:0,missTolerance:0,
       onUpdate:event=>{
         if(this.cancelled||event.type!=='updateMatrix'||!event.worldMatrix||!this.dimensions)return;
@@ -24,8 +29,13 @@ export class EmblemTracker{
         if(corners.every(Boolean))onCorners(corners);
       }
     });
+    // The four-corner target spans the entire image. A central crop omits it.
+    const Detector=controller.cropDetector.detector.constructor;
+    const detector=new Detector(video.width,video.height);
+    controller.cropDetector.detect=input=>detector.detect(input);
+    controller.cropDetector.detectMoving=input=>detector.detect(input);
     this.controller=controller;
-    const response=await fetch(new URL('./emblem-frame.mind',import.meta.url));
+    const response=await fetch(new URL('./emblem-frame.mind?v=recognition2',import.meta.url));
     if(!response.ok)throw new Error('認識データを読み込めませんでした');
     const buffer=await response.arrayBuffer();
     if(this.cancelled)return;
